@@ -2,10 +2,33 @@
   "name": "dejavu-decisions-mcp",
   "version": "1.0.0",
   "description": "Local-first MCP server for Déjà Vu decision memory (Markdown + SQLite FTS5)",
+  "mcpName": "io.github.noah-tran/dejavu-decisions",
   "type": "module",
   "main": "dist/index.js",
+  "bin": {
+    "dejavu-decisions-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noah-tran/dejavu-decisions.git",
+    "directory": "mcp-server"
+  },
+  "homepage": "https://github.com/noah-tran/dejavu-decisions",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "claude",
+    "claude-code",
+    "decision-log",
+    "sqlite-fts5",
+    "local-first"
+  ],
   "scripts": {
     "build": "tsc",
+    "prepublishOnly": "npm run build",
     "start": "node dist/index.js",
     "test": "node --import tsx --test test/store.test.ts"
   },

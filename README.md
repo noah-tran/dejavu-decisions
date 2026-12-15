@@ -3,8 +3,10 @@
 > **Stop re-debating solved problems and repeating costly concessions.**
 > **0 background tokens · Local Markdown + SQLite FTS5 · Built-in Assumption Drift Check.**
 
-<!-- Replace this placeholder with your 10-second demo GIF -->
-> **Demo GIF (10s):** _Coming soon — run `/dejavu:check` against `./examples/decisions` to see it live in 30 seconds._
+<!-- 10-second animated terminal demo (record MP4/GIF anytime via: vhs demo/dejavu-demo.tape) -->
+<p align="center">
+  <img src="./assets/demo.svg" alt="Déjà Vu 10-second decision check demo" width="100%" />
+</p>
 
 ```text
 > /dejavu:check "Prospect wants to pay in 2 months on an $18k deal. Should we allow it?"

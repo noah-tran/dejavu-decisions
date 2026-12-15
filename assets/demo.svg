@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-label="Déjà Vu 10-second decision check terminal demo">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .bar { fill: #161b22; }
+      .border { fill: none; stroke: #30363d; stroke-width: 1.5; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13.5px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; fill: #8b949e; font-weight: 500; }
+      .prompt { fill: #7ee787; font-weight: 700; }
+      .cmd { fill: #e6edf3; }
+      .muted { fill: #8b949e; }
+      .accent { fill: #f2cc60; font-weight: 700; }
+      .heading { fill: #79c0ff; font-weight: 700; }
+      .bold { fill: #e6edf3; font-weight: 700; }
+      .text { fill: #c9d1d9; }
+      .green { fill: #56d364; }
+      .pill { fill: #1f2937; stroke: #388bfd; stroke-width: 1; }
+      .pill-text { fill: #79c0ff; font-size: 12px; font-weight: 600; }
+
+      .step1 { opacity: 0; animation: fadeIn 0.35s ease forwards 0.2s; }
+      .step2 { opacity: 0; animation: fadeIn 0.35s ease forwards 1.1s; }
+      .step3 { opacity: 0; animation: fadeIn 0.4s ease forwards 1.8s; }
+      .step4 { opacity: 0; animation: fadeIn 0.4s ease forwards 2.5s; }
+      .step5 { opacity: 0; animation: fadeIn 0.4s ease forwards 3.3s; }
+      .step6 { opacity: 0; animation: fadeIn 0.4s ease forwards 4.0s; }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+  </defs>
+
+  <!-- Window Frame -->
+  <rect x="1" y="1" width="918" height="518" rx="12" class="bg"/>
+  <path d="M1 13 A12 12 0 0 1 13 1 H907 A12 12 0 0 1 919 13 V38 H1 Z" class="bar"/>
+  <rect x="1" y="1" width="918" height="518" rx="12" class="border"/>
+  <line x1="1" y1="38" x2="919" y2="38" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Traffic Lights -->
+  <circle cx="22" cy="20" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="20" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="20" r="6" fill="#27c93f"/>
+  <text x="460" y="24" text-anchor="middle" class="title">claude — Déjà Vu Decision Memory (0 background tokens · Local Markdown + SQLite FTS5)</text>
+
+  <!-- Step 1: User Command -->
+  <g class="step1 mono">
+    <text x="24" y="72" class="prompt">&gt;</text>
+    <text x="42" y="72" class="cmd">/dejavu:check "Prospect wants to pay in 2 months on an $18k deal. Should we allow it?"</text>
+  </g>
+
+  <!-- Step 2: Query Expansion & Fast Local Lookup -->
+  <g class="step2 mono">
+    <text x="24" y="102" class="muted">↳ Expanding query → ["net 60", "60 days", "payment terms", "delayed payment", "invoice terms"]</text>
+    <text x="24" y="122" class="muted">↳ search_decisions() → 1 match in 0.64ms · fetching DEC-2026-014 only (&lt; 1,000 tokens)</text>
+  </g>
+
+  <!-- Step 3: Match Header -->
+  <g class="step3 mono">
+    <rect x="24" y="140" width="872" height="46" rx="6" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+    <text x="38" y="161" class="accent">⚡ DÉJÀ VU MATCH · DEC-2026-014 (active · 2026-03-18)</text>
+    <text x="38" y="179" class="bold">Reject Net 60 on Sub-$25k Deals; Require Termination Trade-off Above $25k</text>
+  </g>
+
+  <!-- Step 4: Past Ruling -->
+  <g class="step4 mono">
+    <text x="24" y="214" class="heading">PAST RULING &amp; WHY WE SAID NO</text>
+    <text x="24" y="236" class="text">• <tspan class="bold">Verdict:</tspan> Never grant Net 60 under $25k ACV; above $25k, require removing early termination.</text>
+    <text x="24" y="258" class="text">• <tspan class="bold">Give–Get:</tspan> Granted once ($30k deal) — Gave Net 60, Got removal of 30-day termination clause.</text>
+    <text x="24" y="280" class="text">• <tspan class="bold">Why we said no:</tspan> Two Q1 sub-$25k Net 60 deals slipped past 75 days overdue ($38k drag).</text>
+  </g>
+
+  <!-- Step 5: Assumption Drift Check -->
+  <g class="step5 mono">
+    <text x="24" y="318" class="heading">ASSUMPTION DRIFT CHECK</text>
+    <text x="24" y="340" class="text">Original assumptions when DEC-2026-014 was decided:</text>
+    <text x="24" y="362" class="text">  1. Operating cash runway is under 6 months and no AR credit line is active.</text>
+    <text x="24" y="384" class="muted">     Revisit if: Runway &gt; 12 months, Series A / credit line closes, or deal &gt; $100k ACV.</text>
+    <text x="24" y="414" class="green">Question for today: Have any of these assumptions changed for this $18k deal?</text>
+    <text x="24" y="434" class="muted">If yes, run /dejavu:log to record a superseding rule (auto-archives DEC-2026-014).</text>
+  </g>
+
+  <!-- Step 6: Footer Metrics -->
+  <g class="step6 mono">
+    <line x1="24" y1="458" x2="896" y2="458" stroke="#30363d" stroke-width="1"/>
+    <text x="24" y="484" class="muted">Searched 4 decisions · 0.64ms · 0 background tokens · Local Markdown + SQLite FTS5</text>
+    <rect x="742" y="468" width="154" height="24" rx="12" class="pill"/>
+    <text x="819" y="484" text-anchor="middle" class="pill-text">Zero Vector DB</text>
+  </g>
+</svg>
