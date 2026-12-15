@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+mcp-server/dist/
+
+# Local SQLite FTS5 index files
+*.db
+*.db-shm
+*.db-wal
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local

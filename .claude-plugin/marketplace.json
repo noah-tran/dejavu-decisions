@@ -1,0 +1,34 @@
+{
+  "name": "dejavu-decisions",
+  "owner": {
+    "name": "noah-tran",
+    "url": "https://github.com/noah-tran"
+  },
+  "metadata": {
+    "description": "Zero-Bloat Commercial & Product Decision Memory for Claude",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dejavu",
+      "source": "./",
+      "description": "Zero-Bloat Commercial & Product Decision Memory for Claude. 0 background tokens, local Markdown + SQLite FTS5, and Assumption Drift Check.",
+      "version": "1.0.0",
+      "author": {
+        "name": "noah-tran",
+        "url": "https://github.com/noah-tran"
+      },
+      "homepage": "https://github.com/noah-tran/dejavu-decisions",
+      "repository": "https://github.com/noah-tran/dejavu-decisions",
+      "license": "MIT",
+      "keywords": [
+        "claude-plugin",
+        "claude-code",
+        "mcp-server",
+        "decision-log",
+        "local-first",
+        "sqlite-fts5"
+      ]
+    }
+  ]
+}
