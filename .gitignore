@@ -1,10 +1,9 @@
-# Dependencies
-node_modules/
+# Python
+__pycache__/
+*.py[cod]
 
-# Build output
-mcp-server/dist/
-
-# Local SQLite FTS5 index files
+# Déjà Vu local SQLite FTS5 index (keep .dejavu/decisions.md tracked)
+.dejavu/*.db*
 *.db
 *.db-shm
 *.db-wal
@@ -13,5 +12,3 @@ mcp-server/dist/
 .DS_Store
 Thumbs.db
 *.log
-.env
-.env.local

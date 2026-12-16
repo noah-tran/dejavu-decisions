@@ -1,7 +1,7 @@
 {
   "name": "dejavu",
-  "version": "1.0.0",
-  "description": "Zero-Bloat Commercial & Product Decision Memory for Claude. 0 background tokens, local Markdown + SQLite FTS5, and Assumption Drift Check.",
+  "version": "2.0.0",
+  "description": "Automatic Decision & Assumption Drift Detector for Claude. Zero-day workspace scan, single-session drift check, and silent passive capture using local Markdown + SQLite FTS5. Zero setup, zero external dependencies, zero background tokens.",
   "author": {
     "name": "noah-tran",
     "url": "https://github.com/noah-tran"
@@ -10,17 +10,13 @@
   "repository": "https://github.com/noah-tran/dejavu-decisions",
   "license": "MIT",
   "keywords": [
-    "claude-plugin",
-    "claude-code",
-    "mcp-server",
     "decision-log",
-    "local-first",
-    "sqlite-fts5"
-  ],
-  "mcpServers": {
-    "dejavu": {
-      "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp-server/dist/index.js"]
-    }
-  }
+    "contract-review",
+    "assumption-drift",
+    "precedent-tracker",
+    "memory",
+    "claude-plugin",
+    "sqlite-fts5",
+    "local-first"
+  ]
 }

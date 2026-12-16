@@ -1,150 +1,111 @@
-# Déjà Vu — Zero-Bloat Decision Memory for Claude
+# Déjà Vu — Automatic Decision & Assumption Drift Detector
 
-> **Stop re-debating solved problems and repeating costly concessions.**
-> **0 background tokens · Local Markdown + SQLite FTS5 · Built-in Assumption Drift Check.**
-
-<!-- 10-second animated terminal demo (record MP4/GIF anytime via: vhs demo/dejavu-demo.tape) -->
-<p align="center">
-  <img src="./assets/demo.svg" alt="Déjà Vu 10-second decision check demo" width="100%" />
-</p>
-
-```text
-> /dejavu:check "Prospect wants to pay in 2 months on an $18k deal. Should we allow it?"
-
-⚡ DÉJÀ VU MATCH · DEC-2026-014 (active · 2026-03-18)
-Reject Net 60 on Sub-$25k Deals; Require Termination Trade-off Above $25k
-
-PAST RULING & WHY WE SAID NO
-- Verdict: Never grant Net 60 payment terms on deals under $25k ACV; above $25k, only grant Net 60 in exchange for removing the early-termination clause.
-- Give–Get / Trade-off: Only granted once on a $30k deal — Gave Net 60, Got removal of 30-day termination-for-convenience.
-- Why we said no: Two Q1 deals under $25k granted Net 60 slipped past 75 days overdue ($38k working-capital drag).
-
-ASSUMPTION DRIFT CHECK
-Original assumptions when this was decided:
-1. Operating cash runway is under 6 months and no AR credit line is active.
-   Revisit if: Cash runway exceeds 12 months, Series A / credit facility closes, or deal > $100k ACV.
-
-Question for today: Have any of these assumptions changed for this $18k deal? If yes, log a superseding rule with /dejavu:log.
-
----
-Searched 4 decisions · 0.64ms · 0 background tokens · Local Markdown
-```
+> **Never repeat a costly concession, contradict an earlier agreement, or drift away from your hard constraints.**  
+> **Zero setup · Zero external dependencies · Zero background tokens · 100% local Markdown + SQLite FTS5.**
 
 ---
 
 ## Why Déjà Vu?
 
-Teams don't lose money because they lack notes—they lose money because **past Give–Get trade-offs, rejected alternatives, and pricing guardrails** get buried in Slack threads and stale docs. Meanwhile, most AI memory plugins burn thousands of tokens watching every prompt in the background or require Docker + a Vector DB just to search a few hundred decisions.
+Most AI memory tools require setting up a vector database, running background hooks that burn tokens on every prompt, or forcing you to manually fill out decision templates before you get any value.
 
-| Capability | Default `MEMORY.md` | Background Memory Plugins | **Déjà Vu** |
-| :--- | :--- | :--- | :--- |
-| **Idle / background tokens** | Grows every session | High (hooks/observers on every turn) | **0 tokens (100% pull-only)** |
-| **Lookup token cost** | Full file injected | 2,000–8,000+ tokens | **< 1,000 tokens (2-step progressive disclosure)** |
-| **Infrastructure** | Single flat file | Vector DB / Docker / embedding API keys | **Local Markdown + 1 SQLite FTS5 file** |
-| **Stale decisions** | Silently contradicts itself | Old memories resurface forever | **Auto-supersede lifecycle (`active` / `superseded` / `reversed`)** |
-| **Core focus** | Generic user facts | Raw chat transcripts | **Commercial & product decisions + Assumption Drift Check** |
-
----
-
-## Installation
-
-### Option 1: Claude Plugin Marketplace (1-Line)
-Add this repository as a marketplace and install the `dejavu` plugin in Claude Code:
-
-```bash
-/plugin marketplace add noah-tran/dejavu-decisions
-/plugin install dejavu@dejavu-decisions
-```
-
-Then build the local MCP server once inside the installed plugin directory (or from your local clone):
-
-```bash
-cd mcp-server && npm install && npm run build
-```
-
-### Option 2: Local GitHub Clone
-```bash
-git clone https://github.com/noah-tran/dejavu-decisions.git
-cd dejavu-decisions/mcp-server
-npm install && npm run build
-```
-
-Point Claude Code or Claude Desktop's MCP config to `mcp-server/dist/index.js`:
-
-```json
-{
-  "mcpServers": {
-    "dejavu": {
-      "command": "node",
-      "args": ["/absolute/path/to/dejavu-decisions/mcp-server/dist/index.js"],
-      "env": {
-        "DEJAVU_STORE_PATH": "~/.dejavu/decisions"
-      }
-    }
-  }
-}
-```
-
----
-
-## 30-Second Cold Start
-
-Test Déjà Vu immediately using the 4 realistic sample decisions bundled in [`examples/decisions/`](./examples/decisions):
-
-1. **Seed your store** (or set `DEJAVU_STORE_PATH=./examples/decisions` for an instant read-only demo):
+**Déjà Vu** works on **Day Zero** with zero configuration:
+1. **Zero-Day In-Place Scan:** Even before `.dejavu/` exists, Déjà Vu scans existing `.md`, `.txt`, and `.csv` files in your workspace to surface conflicting rules and precedents.
+2. **Single-Session Anchor & Drift Check:** Tracks hard constraints you state early in a conversation (*"Max budget is $5k"*, *"Net-30 maximum"*) and flags inline whenever a later draft or clause violates them.
+3. **Silent Passive Capture + Instant Undo:** When you finalize a decision or standing rule, Déjà Vu quietly writes it to `.dejavu/decisions.md` (Git-friendly Markdown) and indexes it in `.dejavu/decisions.db` (SQLite FTS5), appending only a 1-line non-blocking footer:
    ```text
-   /dejavu:seed ./examples/decisions
-   ```
-2. **Run your first precedent + assumption drift check:**
-   ```text
-   /dejavu:check "A prospect wants to pay in 2 months on an $18k deal. Should we allow it?"
-   ```
-3. **Log a new or superseding decision** when conditions change:
-   ```text
-   /dejavu:log
+   [Déjà Vu logged: Reject Net-60 on sub-$50k deals — reply "undo last log" to remove]
    ```
 
 ---
 
-## Commands Reference
+## 10-Second Demo (Try Immediately After Cloning)
 
-| Command | What it does |
-| :--- | :--- |
-| `/dejavu:check <question>` | Expands your question into 4–6 domain synonyms, searches SQLite FTS5, fetches only the top 1–2 full Markdown logs, and runs an **Assumption Drift Check**. |
-| `/dejavu:log` | Extracts a structured decision (Verdict, Give–Get, Rejected Alternatives, Assumptions) from the current chat or doc, checks for active precedents to supersede, and saves after 1-line confirmation. |
-| `/dejavu:seed <folder>` | Scans a local folder of `.md`, `.txt`, or readable `.pdf` files, extracts 5–10 high-signal decisions into an approval table, and batch-saves the ones you approve. |
+This repository ships with [`examples/sample-workspace/`](./examples/sample-workspace/) containing a past commercial rule ([`client-acme-notes.md`](./examples/sample-workspace/client-acme-notes.md)) and a conflicting client redline ([`draft-contract-v2.md`](./examples/sample-workspace/draft-contract-v2.md)).
 
----
-
-## Architecture: Why Host-LLM Query Expansion Beats Local Vector DBs
-
-For personal and team decision logs (< 2,000 decisions), running local embedding models, Docker containers, or external vector APIs is pure overhead:
+Ask Claude inside `examples/sample-workspace/` (with **no `.dejavu/` folder initialized**):
 
 ```text
-User Question ("pay in 2 months on $18k deal")
-       │
-       ▼  1. Host LLM expands into 4-6 domain synonyms (0 extra API calls)
-       │     ["net 60", "60 days", "payment terms", "delayed payment", "invoice terms"]
-       ▼  2. MCP search_decisions -> SQLite FTS5 BM25 (< 2ms, mtime incremental sync)
-       │     Returns <= 5 compact cards (~40-50 tokens each)
-       ▼  3. MCP get_decision -> Fetches full Markdown for top 1-2 IDs only
-       │
-       ▼  4. Output: Past Ruling + Assumption Drift Check (< 1,000 tokens total)
+> Review draft-contract-v2.md — does anything here conflict with our past rules?
+
+I scanned your workspace for prior commercial rules and found 2 direct conflicts
+in `client-acme-notes.md` (2026-03-14):
+
+1. Payment Terms — Net-60 Conflict (Section 4.1)
+   - Draft v2 requests Net-60 on a $22k ACV deal.
+   - Prior Rule: "Never accept Net-60 payment terms on deals under $50k ACV.
+     Standard maximum is Net-30." (Two Q1 Net-60 deals slipped past 75 days overdue.)
+
+2. Uncapped Liability Conflict (Section 9.1)
+   - Draft v2 imposes uncapped liability with no consequential damages exclusion.
+   - Prior Rule: "Never accept uncapped liability. Liability must be capped at
+     12 months of fees paid."
 ```
 
-- **Plain Markdown is the source of truth:** Version-control your `~/.dejavu/decisions` folder with Git, edit files in Obsidian or VS Code, and never worry about vendor lock-in.
-- **Automatic `mtime` sync:** Edit or drop a `.md` file into your store folder and `index.db` updates incrementally on the next tool call.
-- **Crash-proof FTS5 sanitization:** Quotes, hyphens, `$`, `?`, and boolean operators are sanitized before querying SQLite.
+See the full walkthrough in [`examples/demo-transcript.md`](./examples/demo-transcript.md).
 
 ---
 
-## Development & Tests
+## Installation (Zero Setup)
+
+No `npm install`. No `pip install`. No Docker. No API keys.  
+`skills/dejavu/scripts/dejavu_store.py` uses **Python 3 standard library only** (`sqlite3` + FTS5).
+
+### Option 1: Claude Code Plugin Marketplace
+```bash
+claude plugin marketplace add noah-tran/dejavu-decisions
+claude plugin install dejavu@dejavu-decisions
+```
+
+### Option 2: Agent Skills CLI (`skills`)
+```bash
+npx skills add noah-tran/dejavu-decisions
+```
+
+---
+
+## How It Works
+
+| Mode | When It Activates | What It Does |
+| :--- | :--- | :--- |
+| **1. Zero-Day Workspace Scan** | Reviewing contracts, pricing, specs, or asking *"Does this conflict with anything?"* | Queries `.dejavu/decisions.db` (FTS5 BM25) **and** scans existing `.md` / `.txt` / `.csv` files in the workspace. |
+| **2. Single-Session Drift Check** | Multi-turn negotiations or planning where a later proposal violates an earlier hard constraint | Flags the conflict inline immediately with your original anchor quote. |
+| **3. Silent Passive Capture** | Finalizing a clear commitment, trade-off, or reusable rule (never on brainstorming) | Appends clean Markdown to `.dejavu/decisions.md`, indexes into `.dejavu/decisions.db`, adds `.dejavu/*.db*` to `.gitignore`, and supports 1-line `"undo last log"`. |
+
+### Git-Friendly Local Storage
+- **`.dejavu/decisions.md`** — Plain, human-readable Markdown you can review or commit to Git.
+- **`.dejavu/decisions.db`** — Local SQLite FTS5 index, automatically added to `.gitignore` (`.dejavu/*.db*`) when running inside a Git repository.
+
+### CLI Reference (`dejavu_store.py`)
+```bash
+# Search logged decisions + zero-day workspace files (returns JSON)
+python3 skills/dejavu/scripts/dejavu_store.py search "Net-60 uncapped liability" --workspace ./examples/sample-workspace
+
+# Log a decision (auto-creates .dejavu/ on first write)
+python3 skills/dejavu/scripts/dejavu_store.py log \
+  --title "Reject Net-60 on sub-$50k deals" \
+  --decision "Hold firm at Net-30 maximum under $50k ACV" \
+  --rationale "Two Q1 Net-60 invoices went 75+ days overdue" \
+  --constraints "Net-30 max; <$50k ACV" \
+  --source "client-acme-notes.md"
+
+# List recent logged decisions
+python3 skills/dejavu/scripts/dejavu_store.py list --limit 10
+
+# Undo the most recent entry from both SQLite and Markdown
+python3 skills/dejavu/scripts/dejavu_store.py undo
+```
+
+---
+
+## Privacy & Security
+
+100% local, zero telemetry, zero outbound network calls. See [PRIVACY.md](./PRIVACY.md).
+
+## Running Tests
 
 ```bash
-cd mcp-server
-npm install
-npm run build
-npm test
+python3 -m unittest discover tests
 ```
 
 ## License
